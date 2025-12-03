@@ -7,17 +7,14 @@ func main() {
 	PrintVariables()
 	PrintConstants()
 
+	println("You want to use the calculator? (y/n):")
 	var continueCalc string
-	for {
-		Calculator()
-		println("Do you want to use the calculator again? (y/n):")
-		_, err := fmt.Scanln(&continueCalc)
-		if err != nil {
-			// clear bad input
-			continue
-		}
-		if continueCalc != "y" && continueCalc != "Y" {
-			break
+	fmt.Scanln(&continueCalc)
+	if continueCalc == "y" || continueCalc == "Y" {
+		for {
+			if !Calculator() {
+				break
+			}
 		}
 	}
 }
